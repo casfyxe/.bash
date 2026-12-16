@@ -43,29 +43,6 @@ if ! $_isroot; then
   alias powertop='sudo powertop'
 fi
 #}}}
-# PACMAN ALIASES {{{
-# we're on ARCH
-if $_isarch; then
-  # we're not root
-  if ! $_isroot; then
-    alias pacman='sudo pacman'
-  fi
-  alias pacupg='pacman -Syu'            # Synchronize with repositories and then upgrade packages that are out of date on the local system.
-  alias pacupd='pacman -Sy'             # Refresh of all package lists after updating /etc/pacman.d/mirrorlist
-  alias pacin='pacman -S'               # Install specific package(s) from the repositories
-  alias pacinu='pacman -U'              # Install specific local package(s)
-  alias pacre='pacman -R'               # Remove the specified package(s), retaining its configuration(s) and required dependencies
-  alias pacun='pacman -Rcsn'            # Remove the specified package(s), its configuration(s) and unneeded dependencies
-  alias pacinfo='pacman -Si'            # Display information about a given package in the repositories
-  alias pacse='pacman -Ss'              # Search for package(s) in the repositories
-
-  alias pacupa='pacman -Sy && sudo abs' # Update and refresh the local package and ABS databases against repositories
-  alias pacind='pacman -S --asdeps'     # Install given package(s) as dependencies of another package
-  alias pacclean="pacman -Sc"           # Delete all not currently installed package files
-  alias pacmake="makepkg -fcsi"         # Make package from PKGBUILD file in current directory
-  alias changemirror='svim /etc/pacman.d/mirrorlist'
-fi
-#}}}
 # MULTIMEDIA {{{
 if which get_flash_videos &>/dev/null; then
   alias gfv='get_flash_videos -r 720p --subtitles'
@@ -80,12 +57,3 @@ alias la='ll -A'
 alias lm='la | less'
 #}}}
 #}}}
-
-
-#alias for activating env1
-#python virtualenv alias
-alias venv='source ~/env1/bin/activate'
-alias notes='vim ~/notes.txt'
-alias speedtest=~/speedtest
-alias utime='sudo ntpdate pool.ntp.org'
-alias sshlogin='ssh -i ~/sshkey/saket.txt saket@cseproj83.cse.iitk.ac.in'
